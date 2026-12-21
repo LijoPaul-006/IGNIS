@@ -12,7 +12,7 @@ host.className='taskbar'
 if(links.length)nav.querySelector('b').after(host)
 function current(){
  const path=location.pathname+location.hash
- return items.some(i=>i.value===path)?path:location.pathname==='/'?'/':'/forecast#intelligence'
+ return items.some(i=>i.value===path)?path:location.pathname===links[0].pathname?items[0].value:items[1].value
 }
 function Taskbar(){
  const [active,setActive]=useState(current)
@@ -29,7 +29,7 @@ function Taskbar(){
    }
    // The validation and stress pages share the Model Lab slot.
    const returnToLab=e=>{
-     if(location.pathname==='/forecast' && ['','#stress'].includes(location.hash)
+     if(location.pathname===links[1].pathname && ['','#stress'].includes(location.hash)
          && e.target.closest('button[aria-checked=true]') && !timer)
        location.hash='intelligence'
    }

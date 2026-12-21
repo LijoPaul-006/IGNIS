@@ -1,5 +1,7 @@
 # IGNIS · Fireline
 
+**[Launch the live demo](https://lijopaul-006.github.io/IGNIS/)** · [Model Lab](https://lijopaul-006.github.io/IGNIS/forecast.html#intelligence) · [The Blackout](https://lijopaul-006.github.io/IGNIS/forecast.html#blackout)
+
 **Ooty Hacks 2026** · Wildfire simulation, crew dispatch and fire forecasting under incomplete sensor coverage.
 
 What happens if the wind reverses three hours into a fire? IGNIS runs two dispatch strategies from the same ignition point and compares affected area, crew travel and remaining capacity. The default map uses elevation and land cover around Doddabetta in the Nilgiris.
@@ -7,6 +9,10 @@ What happens if the wind reverses three hours into a fire? IGNIS runs two dispat
 [Run the demo](#run-the-demo) · [Model comparison](#model-comparison) · [Blackout methodology](mission/README.md) · [Technical notes and data credits](docs/technical-notes.md)
 
 ## Run the demo
+
+The GitHub Pages demo runs the simulation in your browser. The [browser engine](pages/engine.js) is checked against the Python engine with `python3 pages/check.py` (requires Node.js). To rebuild the static site for the /IGNIS/ path, run `python3 pages/build.py ../ignis-pages` and publish the contents of that folder on the gh-pages branch.
+
+### Local installation
 
 With Python 3.10+ and a modern browser, run the following from the repository root.
 
