@@ -1,0 +1,2039 @@
+{
+  "dataset": "6b725d60-cef0-4c41-a959-1d5f70017381",
+  "audit": [
+    {
+      "row": 1,
+      "accepted": 1,
+      "invalid": 0,
+      "duplicates": 0
+    },
+    {
+      "row": 2,
+      "accepted": 11,
+      "invalid": 0,
+      "duplicates": 1
+    },
+    {
+      "row": 3,
+      "accepted": 12,
+      "invalid": 0,
+      "duplicates": 0
+    },
+    {
+      "row": 4,
+      "accepted": 1,
+      "invalid": 0,
+      "duplicates": 0
+    },
+    {
+      "row": 5,
+      "accepted": 3,
+      "invalid": 0,
+      "duplicates": 0
+    },
+    {
+      "row": 6,
+      "accepted": 3,
+      "invalid": 0,
+      "duplicates": 0
+    },
+    {
+      "row": 7,
+      "accepted": 12,
+      "invalid": 0,
+      "duplicates": 0
+    },
+    {
+      "row": 8,
+      "accepted": 12,
+      "invalid": 0,
+      "duplicates": 0
+    },
+    {
+      "row": 9,
+      "accepted": 1,
+      "invalid": 0,
+      "duplicates": 0
+    },
+    {
+      "row": 10,
+      "accepted": 1,
+      "invalid": 0,
+      "duplicates": 0
+    },
+    {
+      "row": 11,
+      "accepted": 12,
+      "invalid": 0,
+      "duplicates": 0
+    },
+    {
+      "row": 12,
+      "accepted": 1,
+      "invalid": 0,
+      "duplicates": 0
+    }
+  ],
+  "rows": [
+    {
+      "source_row": 1,
+      "scenario": {
+        "seed": 12345,
+        "origin": 2048,
+        "units": 2,
+        "wind": 90,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 1002,
+        "travel_m": 11200,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1072,
+        "travel_m": 11600,
+        "actions": 15,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1058,
+        "travel_m": 4300,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 2,
+      "scenario": {
+        "seed": 73921,
+        "origin": 1024,
+        "units": 2,
+        "wind": 90,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 1338,
+        "travel_m": 6500,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1335,
+        "travel_m": 6800,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1326,
+        "travel_m": 6500,
+        "actions": 14,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 2,
+      "scenario": {
+        "seed": 54321,
+        "origin": 1024,
+        "units": 3,
+        "wind": 180,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 1077,
+        "travel_m": 11800,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1052,
+        "travel_m": 11700,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1075,
+        "travel_m": 11000,
+        "actions": 20,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 2,
+      "scenario": {
+        "seed": 88302,
+        "origin": 0,
+        "units": 1,
+        "wind": 270,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1,
+        "travel_m": 800,
+        "actions": 0,
+        "extinction_min": 40
+      },
+      "risk": {
+        "ha": 1,
+        "travel_m": 800,
+        "actions": 0,
+        "extinction_min": 40
+      },
+      "team": {
+        "ha": 1,
+        "travel_m": 800,
+        "actions": 0,
+        "extinction_min": 40
+      }
+    },
+    {
+      "source_row": 2,
+      "scenario": {
+        "seed": 41567,
+        "origin": 4095,
+        "units": 4,
+        "wind": 0,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 3,
+        "travel_m": 2400,
+        "actions": 0,
+        "extinction_min": 90
+      },
+      "risk": {
+        "ha": 3,
+        "travel_m": 2400,
+        "actions": 0,
+        "extinction_min": 90
+      },
+      "team": {
+        "ha": 3,
+        "travel_m": 1800,
+        "actions": 0,
+        "extinction_min": 90
+      }
+    },
+    {
+      "source_row": 2,
+      "scenario": {
+        "seed": 91034,
+        "origin": 3072,
+        "units": 3,
+        "wind": 180,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1277,
+        "travel_m": 14400,
+        "actions": 23,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1224,
+        "travel_m": 14600,
+        "actions": 22,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1272,
+        "travel_m": 6200,
+        "actions": 11,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 2,
+      "scenario": {
+        "seed": 27685,
+        "origin": 512,
+        "units": 1,
+        "wind": 90,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 578,
+        "travel_m": 1700,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 589,
+        "travel_m": 1700,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 589,
+        "travel_m": 1700,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 2,
+      "scenario": {
+        "seed": 63290,
+        "origin": 1536,
+        "units": 4,
+        "wind": 270,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 541,
+        "travel_m": 21700,
+        "actions": 26,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 510,
+        "travel_m": 22200,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 517,
+        "travel_m": 9700,
+        "actions": 12,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 2,
+      "scenario": {
+        "seed": 18473,
+        "origin": 3580,
+        "units": 2,
+        "wind": 0,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1197,
+        "travel_m": 12300,
+        "actions": 15,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1222,
+        "travel_m": 13900,
+        "actions": 14,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1222,
+        "travel_m": 3500,
+        "actions": 1,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 2,
+      "scenario": {
+        "seed": 84521,
+        "origin": 768,
+        "units": 3,
+        "wind": 270,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 935,
+        "travel_m": 11200,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 801,
+        "travel_m": 11700,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 742,
+        "travel_m": 9900,
+        "actions": 19,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 2,
+      "scenario": {
+        "seed": 39014,
+        "origin": 2560,
+        "units": 1,
+        "wind": 180,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 344,
+        "travel_m": 4200,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 238,
+        "travel_m": 6200,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 328,
+        "travel_m": 3600,
+        "actions": 3,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 2,
+      "scenario": {
+        "seed": 50782,
+        "origin": 2048,
+        "units": 4,
+        "wind": 0,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 710,
+        "travel_m": 17800,
+        "actions": 32,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 660,
+        "travel_m": 19100,
+        "actions": 32,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 711,
+        "travel_m": 8000,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 55555,
+        "origin": 2048,
+        "units": 2,
+        "wind": 180,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1304,
+        "travel_m": 9200,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1299,
+        "travel_m": 9800,
+        "actions": 15,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1206,
+        "travel_m": 5000,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 48291,
+        "origin": 2048,
+        "units": 3,
+        "wind": 180,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1307,
+        "travel_m": 13500,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1270,
+        "travel_m": 14300,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1136,
+        "travel_m": 8300,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 98765,
+        "origin": 1024,
+        "units": 3,
+        "wind": 90,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 707,
+        "travel_m": 11100,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 625,
+        "travel_m": 12200,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 696,
+        "travel_m": 9600,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 12345,
+        "origin": 0,
+        "units": 1,
+        "wind": 0,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 505,
+        "travel_m": 2100,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 508,
+        "travel_m": 2200,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 392,
+        "travel_m": 2800,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 67890,
+        "origin": 4095,
+        "units": 4,
+        "wind": 270,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 800,
+        "travel_m": 20200,
+        "actions": 30,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 787,
+        "travel_m": 22600,
+        "actions": 29,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 563,
+        "travel_m": 9400,
+        "actions": 13,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 33333,
+        "origin": 3072,
+        "units": 2,
+        "wind": 90,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 693,
+        "travel_m": 13000,
+        "actions": 13,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 697,
+        "travel_m": 13400,
+        "actions": 12,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 728,
+        "travel_m": 4000,
+        "actions": 4,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 77777,
+        "origin": 512,
+        "units": 1,
+        "wind": 0,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 838,
+        "travel_m": 1100,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 948,
+        "travel_m": 1900,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 950,
+        "travel_m": 1900,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 24680,
+        "origin": 3584,
+        "units": 4,
+        "wind": 180,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 947,
+        "travel_m": 19800,
+        "actions": 29,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 764,
+        "travel_m": 21800,
+        "actions": 26,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 430,
+        "travel_m": 7600,
+        "actions": 12,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 86420,
+        "origin": 1500,
+        "units": 2,
+        "wind": 270,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1875,
+        "travel_m": 7200,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1805,
+        "travel_m": 7700,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1786,
+        "travel_m": 9300,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 13579,
+        "origin": 256,
+        "units": 1,
+        "wind": 90,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 892,
+        "travel_m": 2000,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 846,
+        "travel_m": 1800,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 774,
+        "travel_m": 2400,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 97531,
+        "origin": 3840,
+        "units": 3,
+        "wind": 0,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 333,
+        "travel_m": 16500,
+        "actions": 20,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 360,
+        "travel_m": 17600,
+        "actions": 18,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 332,
+        "travel_m": 5400,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 3,
+      "scenario": {
+        "seed": 42857,
+        "origin": 1792,
+        "units": 4,
+        "wind": 270,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 817,
+        "travel_m": 19200,
+        "actions": 32,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 823,
+        "travel_m": 19400,
+        "actions": 31,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 871,
+        "travel_m": 11300,
+        "actions": 21,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 4,
+      "scenario": {
+        "seed": 54321,
+        "origin": 4095,
+        "units": 1,
+        "wind": 180,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 9,
+        "travel_m": 1800,
+        "actions": 0,
+        "extinction_min": 90
+      },
+      "risk": {
+        "ha": 9,
+        "travel_m": 1800,
+        "actions": 0,
+        "extinction_min": 90
+      },
+      "team": {
+        "ha": 9,
+        "travel_m": 0,
+        "actions": 0,
+        "extinction_min": 90
+      }
+    },
+    {
+      "source_row": 5,
+      "scenario": {
+        "seed": 58291,
+        "origin": 1024,
+        "units": 4,
+        "wind": 180,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 627,
+        "travel_m": 18300,
+        "actions": 30,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 531,
+        "travel_m": 21300,
+        "actions": 27,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 596,
+        "travel_m": 10400,
+        "actions": 15,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 5,
+      "scenario": {
+        "seed": 84721,
+        "origin": 1024,
+        "units": 4,
+        "wind": 270,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 760,
+        "travel_m": 18800,
+        "actions": 28,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 697,
+        "travel_m": 22500,
+        "actions": 27,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 746,
+        "travel_m": 9700,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 5,
+      "scenario": {
+        "seed": 48291,
+        "origin": 2048,
+        "units": 1,
+        "wind": 90,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1158,
+        "travel_m": 3100,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1150,
+        "travel_m": 3600,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1149,
+        "travel_m": 4100,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 6,
+      "scenario": {
+        "seed": 12345,
+        "origin": 100,
+        "units": 4,
+        "wind": 270,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1642,
+        "travel_m": 19000,
+        "actions": 32,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1574,
+        "travel_m": 20300,
+        "actions": 30,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1633,
+        "travel_m": 10800,
+        "actions": 17,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 6,
+      "scenario": {
+        "seed": 8742,
+        "origin": 3001,
+        "units": 1,
+        "wind": 270,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 1407,
+        "travel_m": 6500,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1401,
+        "travel_m": 7000,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1432,
+        "travel_m": 0,
+        "actions": 0,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 6,
+      "scenario": {
+        "seed": 99887,
+        "origin": 4095,
+        "units": 1,
+        "wind": 270,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 23,
+        "travel_m": 3600,
+        "actions": 0,
+        "extinction_min": 180
+      },
+      "risk": {
+        "ha": 23,
+        "travel_m": 3600,
+        "actions": 0,
+        "extinction_min": 180
+      },
+      "team": {
+        "ha": 23,
+        "travel_m": 0,
+        "actions": 0,
+        "extinction_min": 180
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 45678,
+        "origin": 1024,
+        "units": 3,
+        "wind": 180,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 2,
+        "travel_m": 1600,
+        "actions": 0,
+        "extinction_min": 60
+      },
+      "risk": {
+        "ha": 2,
+        "travel_m": 1600,
+        "actions": 0,
+        "extinction_min": 60
+      },
+      "team": {
+        "ha": 2,
+        "travel_m": 1600,
+        "actions": 0,
+        "extinction_min": 60
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 42831,
+        "origin": 2500,
+        "units": 3,
+        "wind": 180,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1541,
+        "travel_m": 11400,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1421,
+        "travel_m": 14400,
+        "actions": 23,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1418,
+        "travel_m": 7400,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 73921,
+        "origin": 156,
+        "units": 4,
+        "wind": 270,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 696,
+        "travel_m": 19900,
+        "actions": 31,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 312,
+        "travel_m": 25500,
+        "actions": 21,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 361,
+        "travel_m": 8000,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 10234,
+        "origin": 0,
+        "units": 1,
+        "wind": 90,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 527,
+        "travel_m": 1900,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 502,
+        "travel_m": 1800,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 502,
+        "travel_m": 2600,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 55671,
+        "origin": 4095,
+        "units": 2,
+        "wind": 0,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1,
+        "travel_m": 800,
+        "actions": 0,
+        "extinction_min": 40
+      },
+      "risk": {
+        "ha": 1,
+        "travel_m": 800,
+        "actions": 0,
+        "extinction_min": 40
+      },
+      "team": {
+        "ha": 1,
+        "travel_m": 0,
+        "actions": 0,
+        "extinction_min": 40
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 89012,
+        "origin": 2048,
+        "units": 1,
+        "wind": 270,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 1097,
+        "travel_m": 3100,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1103,
+        "travel_m": 3500,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1103,
+        "travel_m": 3500,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 34567,
+        "origin": 100,
+        "units": 4,
+        "wind": 0,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 1226,
+        "travel_m": 17700,
+        "actions": 32,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1152,
+        "travel_m": 20200,
+        "actions": 30,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1197,
+        "travel_m": 9700,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 67890,
+        "origin": 3900,
+        "units": 1,
+        "wind": 90,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1065,
+        "travel_m": 7500,
+        "actions": 7,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1065,
+        "travel_m": 8100,
+        "actions": 5,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1073,
+        "travel_m": 0,
+        "actions": 0,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 12345,
+        "origin": 1500,
+        "units": 2,
+        "wind": 180,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 1892,
+        "travel_m": 6200,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1928,
+        "travel_m": 7200,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1884,
+        "travel_m": 7200,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 98765,
+        "origin": 200,
+        "units": 3,
+        "wind": 0,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 533,
+        "travel_m": 10400,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 495,
+        "travel_m": 12200,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 531,
+        "travel_m": 9000,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 24680,
+        "origin": 3800,
+        "units": 1,
+        "wind": 270,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1008,
+        "travel_m": 5700,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 988,
+        "travel_m": 6500,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1008,
+        "travel_m": 3000,
+        "actions": 0,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 7,
+      "scenario": {
+        "seed": 13579,
+        "origin": 2200,
+        "units": 4,
+        "wind": 90,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 2229,
+        "travel_m": 15300,
+        "actions": 32,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 2118,
+        "travel_m": 17600,
+        "actions": 32,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 2124,
+        "travel_m": 17400,
+        "actions": 32,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 34821,
+        "origin": 2910,
+        "units": 2,
+        "wind": 180,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 1951,
+        "travel_m": 9600,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1946,
+        "travel_m": 10100,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1937,
+        "travel_m": 8600,
+        "actions": 10,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 59283,
+        "origin": 2048,
+        "units": 3,
+        "wind": 90,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 776,
+        "travel_m": 15500,
+        "actions": 22,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 785,
+        "travel_m": 16500,
+        "actions": 20,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 857,
+        "travel_m": 8900,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 42105,
+        "origin": 2048,
+        "units": 3,
+        "wind": 180,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 1362,
+        "travel_m": 12200,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1314,
+        "travel_m": 14400,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1150,
+        "travel_m": 8100,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 71034,
+        "origin": 0,
+        "units": 1,
+        "wind": 270,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 697,
+        "travel_m": 2100,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 613,
+        "travel_m": 2400,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 609,
+        "travel_m": 2600,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 82691,
+        "origin": 4095,
+        "units": 4,
+        "wind": 0,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 1,
+        "travel_m": 800,
+        "actions": 0,
+        "extinction_min": 40
+      },
+      "risk": {
+        "ha": 1,
+        "travel_m": 800,
+        "actions": 0,
+        "extinction_min": 40
+      },
+      "team": {
+        "ha": 1,
+        "travel_m": 800,
+        "actions": 0,
+        "extinction_min": 40
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 15487,
+        "origin": 1024,
+        "units": 2,
+        "wind": 90,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 781,
+        "travel_m": 6300,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 781,
+        "travel_m": 6600,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 778,
+        "travel_m": 7300,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 63920,
+        "origin": 3072,
+        "units": 1,
+        "wind": 270,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 1085,
+        "travel_m": 4900,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1088,
+        "travel_m": 5100,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1087,
+        "travel_m": 4400,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 27458,
+        "origin": 512,
+        "units": 4,
+        "wind": 180,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 2,
+        "travel_m": 1000,
+        "actions": 1,
+        "extinction_min": 50
+      },
+      "risk": {
+        "ha": 2,
+        "travel_m": 1000,
+        "actions": 1,
+        "extinction_min": 50
+      },
+      "team": {
+        "ha": 2,
+        "travel_m": 1000,
+        "actions": 1,
+        "extinction_min": 50
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 90512,
+        "origin": 3580,
+        "units": 3,
+        "wind": 0,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 1063,
+        "travel_m": 17400,
+        "actions": 22,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1019,
+        "travel_m": 18900,
+        "actions": 21,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1073,
+        "travel_m": 8300,
+        "actions": 10,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 48367,
+        "origin": 1500,
+        "units": 2,
+        "wind": 270,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 1636,
+        "travel_m": 5200,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1639,
+        "travel_m": 6100,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1637,
+        "travel_m": 7300,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 31984,
+        "origin": 2730,
+        "units": 4,
+        "wind": 0,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1551,
+        "travel_m": 15800,
+        "actions": 32,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1662,
+        "travel_m": 17200,
+        "actions": 32,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1648,
+        "travel_m": 16000,
+        "actions": 27,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 8,
+      "scenario": {
+        "seed": 76241,
+        "origin": 700,
+        "units": 1,
+        "wind": 90,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 992,
+        "travel_m": 4300,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 993,
+        "travel_m": 4300,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 995,
+        "travel_m": 4400,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 9,
+      "scenario": {
+        "seed": 98765,
+        "origin": 4095,
+        "units": 1,
+        "wind": 0,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 344,
+        "travel_m": 8700,
+        "actions": 3,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 341,
+        "travel_m": 9200,
+        "actions": 2,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 347,
+        "travel_m": 0,
+        "actions": 0,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 10,
+      "scenario": {
+        "seed": 98765,
+        "origin": 100,
+        "units": 4,
+        "wind": 270,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1545,
+        "travel_m": 17800,
+        "actions": 31,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1329,
+        "travel_m": 18900,
+        "actions": 31,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1348,
+        "travel_m": 9100,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 48291,
+        "origin": 1573,
+        "units": 2,
+        "wind": 270,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 1666,
+        "travel_m": 6300,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1635,
+        "travel_m": 6600,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 1666,
+        "travel_m": 7000,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 58392,
+        "origin": 3721,
+        "units": 4,
+        "wind": 180,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 997,
+        "travel_m": 17000,
+        "actions": 30,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 987,
+        "travel_m": 20500,
+        "actions": 27,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 580,
+        "travel_m": 8900,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 54321,
+        "origin": 1024,
+        "units": 3,
+        "wind": 270,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 657,
+        "travel_m": 12100,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 668,
+        "travel_m": 11600,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 685,
+        "travel_m": 9200,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 31847,
+        "origin": 0,
+        "units": 1,
+        "wind": 90,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 544,
+        "travel_m": 1800,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 544,
+        "travel_m": 2400,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 544,
+        "travel_m": 2200,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 62904,
+        "origin": 4095,
+        "units": 2,
+        "wind": 0,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 3,
+        "travel_m": 2000,
+        "actions": 0,
+        "extinction_min": 60
+      },
+      "risk": {
+        "ha": 3,
+        "travel_m": 2000,
+        "actions": 0,
+        "extinction_min": 60
+      },
+      "team": {
+        "ha": 3,
+        "travel_m": 0,
+        "actions": 0,
+        "extinction_min": 60
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 71563,
+        "origin": 2048,
+        "units": 3,
+        "wind": 180,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 432,
+        "travel_m": 13000,
+        "actions": 22,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 219,
+        "travel_m": 15200,
+        "actions": 21,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 71,
+        "travel_m": 8800,
+        "actions": 13,
+        "extinction_min": 340
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 84920,
+        "origin": 63,
+        "units": 1,
+        "wind": 270,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1,
+        "travel_m": 800,
+        "actions": 0,
+        "extinction_min": 40
+      },
+      "risk": {
+        "ha": 1,
+        "travel_m": 800,
+        "actions": 0,
+        "extinction_min": 40
+      },
+      "team": {
+        "ha": 1,
+        "travel_m": 0,
+        "actions": 0,
+        "extinction_min": 40
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 19487,
+        "origin": 4032,
+        "units": 4,
+        "wind": 90,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 620,
+        "travel_m": 20100,
+        "actions": 28,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 610,
+        "travel_m": 21800,
+        "actions": 28,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 591,
+        "travel_m": 10000,
+        "actions": 14,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 27531,
+        "origin": 512,
+        "units": 2,
+        "wind": 0,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 1098,
+        "travel_m": 5900,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1066,
+        "travel_m": 6600,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 868,
+        "travel_m": 6200,
+        "actions": 16,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 93658,
+        "origin": 3584,
+        "units": 1,
+        "wind": 180,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 858,
+        "travel_m": 5700,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 814,
+        "travel_m": 7000,
+        "actions": 8,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 884,
+        "travel_m": 3000,
+        "actions": 0,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 40219,
+        "origin": 768,
+        "units": 4,
+        "wind": 270,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 898,
+        "travel_m": 18700,
+        "actions": 30,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 873,
+        "travel_m": 19500,
+        "actions": 28,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 895,
+        "travel_m": 10300,
+        "actions": 17,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 11,
+      "scenario": {
+        "seed": 67384,
+        "origin": 2816,
+        "units": 3,
+        "wind": 90,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 634,
+        "travel_m": 14500,
+        "actions": 19,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 613,
+        "travel_m": 15100,
+        "actions": 19,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 673,
+        "travel_m": 5200,
+        "actions": 8,
+        "extinction_min": null
+      }
+    },
+    {
+      "source_row": 12,
+      "scenario": {
+        "seed": 73921,
+        "origin": 1536,
+        "units": 4,
+        "wind": 270,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 644,
+        "travel_m": 21200,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 640,
+        "travel_m": 21600,
+        "actions": 26,
+        "extinction_min": null
+      },
+      "team": {
+        "ha": 709,
+        "travel_m": 11000,
+        "actions": 15,
+        "extinction_min": null
+      }
+    }
+  ]
+}

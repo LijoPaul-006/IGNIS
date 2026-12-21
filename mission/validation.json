@@ -1,0 +1,22 @@
+{
+  "burning_now": {
+    "brier": 0.08811,
+    "constant": 0.09041,
+    "ap": 0.26464
+  },
+  "affected_now": {
+    "brier": 0.09586,
+    "constant": 0.44015,
+    "ap": 0.95539
+  },
+  "new_affected_3": {
+    "brier": 0.0542,
+    "constant": 0.05436,
+    "ap": 0.14149
+  },
+  "new_affected_6": {
+    "brier": 0.08266,
+    "constant": 0.09213,
+    "ap": 0.29649
+  }
+}

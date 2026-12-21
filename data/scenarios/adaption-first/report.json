@@ -1,0 +1,118 @@
+{
+  "dataset": "6b725d60-cef0-4c41-a959-1d5f70017381",
+  "mean_saved_ha": 30.6,
+  "rejected": 7,
+  "duplicates": 0,
+  "rows": [
+    {
+      "scenario": {
+        "seed": 12345,
+        "origin": 2048,
+        "units": 2,
+        "wind": 90,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 1002,
+        "travel_m": 11200,
+        "actions": 16,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1072,
+        "travel_m": 11600,
+        "actions": 15,
+        "extinction_min": null
+      },
+      "saved_ha": -70
+    },
+    {
+      "scenario": {
+        "seed": 54321,
+        "origin": 4095,
+        "units": 1,
+        "wind": 180,
+        "shift": 18
+      },
+      "nearest": {
+        "ha": 9,
+        "travel_m": 1800,
+        "actions": 0,
+        "extinction_min": 90
+      },
+      "risk": {
+        "ha": 9,
+        "travel_m": 1800,
+        "actions": 0,
+        "extinction_min": 90
+      },
+      "saved_ha": 0
+    },
+    {
+      "scenario": {
+        "seed": 98765,
+        "origin": 4095,
+        "units": 1,
+        "wind": 0,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 344,
+        "travel_m": 8700,
+        "actions": 3,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 341,
+        "travel_m": 9200,
+        "actions": 2,
+        "extinction_min": null
+      },
+      "saved_ha": 3
+    },
+    {
+      "scenario": {
+        "seed": 98765,
+        "origin": 100,
+        "units": 4,
+        "wind": 270,
+        "shift": 6
+      },
+      "nearest": {
+        "ha": 1545,
+        "travel_m": 17800,
+        "actions": 31,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 1329,
+        "travel_m": 18900,
+        "actions": 31,
+        "extinction_min": null
+      },
+      "saved_ha": 216
+    },
+    {
+      "scenario": {
+        "seed": 73921,
+        "origin": 1536,
+        "units": 4,
+        "wind": 270,
+        "shift": 49
+      },
+      "nearest": {
+        "ha": 644,
+        "travel_m": 21200,
+        "actions": 24,
+        "extinction_min": null
+      },
+      "risk": {
+        "ha": 640,
+        "travel_m": 21600,
+        "actions": 26,
+        "extinction_min": null
+      },
+      "saved_ha": 4
+    }
+  ]
+}

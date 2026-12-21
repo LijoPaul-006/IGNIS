@@ -1,0 +1,294 @@
+{
+  "Combined": [
+    {
+      "kind": "extra",
+      "leaf": 3,
+      "geometry": 1,
+      "mae": 183.92774836189267
+    },
+    {
+      "kind": "extra",
+      "leaf": 6,
+      "geometry": 1,
+      "mae": 184.51509630556683
+    },
+    {
+      "kind": "forest",
+      "leaf": 3,
+      "geometry": 1,
+      "mae": 189.52616052269494
+    },
+    {
+      "kind": "extra",
+      "leaf": 1,
+      "geometry": 1,
+      "mae": 190.13194888888887
+    },
+    {
+      "kind": "forest",
+      "leaf": 1,
+      "geometry": 1,
+      "mae": 190.95887651455027
+    },
+    {
+      "kind": "gradient",
+      "leaf": 3,
+      "geometry": 1,
+      "mae": 191.12580744125134
+    },
+    {
+      "kind": "gradient",
+      "leaf": 6,
+      "geometry": 1,
+      "mae": 191.79576470753491
+    },
+    {
+      "kind": "gradient",
+      "leaf": 12,
+      "geometry": 1,
+      "mae": 191.86279625758903
+    },
+    {
+      "kind": "forest",
+      "leaf": 6,
+      "geometry": 1,
+      "mae": 192.33150095138672
+    },
+    {
+      "kind": "gradient",
+      "leaf": 1,
+      "geometry": 1,
+      "mae": 193.41840221056492
+    },
+    {
+      "kind": "extra",
+      "leaf": 12,
+      "geometry": 1,
+      "mae": 195.01663516190496
+    },
+    {
+      "kind": "forest",
+      "leaf": 12,
+      "geometry": 1,
+      "mae": 204.39157415436057
+    },
+    {
+      "kind": "extra",
+      "leaf": 1,
+      "geometry": 0,
+      "mae": 208.76876694444445
+    },
+    {
+      "kind": "extra",
+      "leaf": 3,
+      "geometry": 0,
+      "mae": 219.22383501280166
+    },
+    {
+      "kind": "forest",
+      "leaf": 1,
+      "geometry": 0,
+      "mae": 232.5858553869048
+    },
+    {
+      "kind": "extra",
+      "leaf": 6,
+      "geometry": 0,
+      "mae": 238.65726917660575
+    },
+    {
+      "kind": "forest",
+      "leaf": 3,
+      "geometry": 0,
+      "mae": 244.72497698734136
+    },
+    {
+      "kind": "gradient",
+      "leaf": 1,
+      "geometry": 0,
+      "mae": 255.0218234206178
+    },
+    {
+      "kind": "gradient",
+      "leaf": 3,
+      "geometry": 0,
+      "mae": 255.04901265271405
+    },
+    {
+      "kind": "gradient",
+      "leaf": 6,
+      "geometry": 0,
+      "mae": 255.09886228274064
+    },
+    {
+      "kind": "gradient",
+      "leaf": 12,
+      "geometry": 0,
+      "mae": 260.2072444160385
+    },
+    {
+      "kind": "forest",
+      "leaf": 6,
+      "geometry": 0,
+      "mae": 261.2743728692191
+    },
+    {
+      "kind": "extra",
+      "leaf": 12,
+      "geometry": 0,
+      "mae": 266.95113223396953
+    },
+    {
+      "kind": "forest",
+      "leaf": 12,
+      "geometry": 0,
+      "mae": 276.78747781223103
+    }
+  ],
+  "Local126": [
+    {
+      "kind": "extra",
+      "leaf": 3,
+      "geometry": 1,
+      "mae": 183.8789006845238
+    },
+    {
+      "kind": "forest",
+      "leaf": 3,
+      "geometry": 1,
+      "mae": 185.34536763035572
+    },
+    {
+      "kind": "extra",
+      "leaf": 6,
+      "geometry": 1,
+      "mae": 185.93750343411213
+    },
+    {
+      "kind": "gradient",
+      "leaf": 12,
+      "geometry": 1,
+      "mae": 187.01493471552095
+    },
+    {
+      "kind": "forest",
+      "leaf": 1,
+      "geometry": 1,
+      "mae": 187.14090160714287
+    },
+    {
+      "kind": "gradient",
+      "leaf": 6,
+      "geometry": 1,
+      "mae": 187.89496237509354
+    },
+    {
+      "kind": "forest",
+      "leaf": 6,
+      "geometry": 1,
+      "mae": 188.2090357851626
+    },
+    {
+      "kind": "gradient",
+      "leaf": 1,
+      "geometry": 1,
+      "mae": 188.73936188767541
+    },
+    {
+      "kind": "gradient",
+      "leaf": 3,
+      "geometry": 1,
+      "mae": 188.73936188767541
+    },
+    {
+      "kind": "extra",
+      "leaf": 1,
+      "geometry": 1,
+      "mae": 192.98926666666665
+    },
+    {
+      "kind": "extra",
+      "leaf": 12,
+      "geometry": 1,
+      "mae": 194.9436939379176
+    },
+    {
+      "kind": "forest",
+      "leaf": 12,
+      "geometry": 1,
+      "mae": 198.75735866054066
+    },
+    {
+      "kind": "extra",
+      "leaf": 1,
+      "geometry": 0,
+      "mae": 203.3493625
+    },
+    {
+      "kind": "extra",
+      "leaf": 3,
+      "geometry": 0,
+      "mae": 211.29121829906205
+    },
+    {
+      "kind": "forest",
+      "leaf": 1,
+      "geometry": 0,
+      "mae": 222.6583992691799
+    },
+    {
+      "kind": "extra",
+      "leaf": 6,
+      "geometry": 0,
+      "mae": 233.21618792191572
+    },
+    {
+      "kind": "forest",
+      "leaf": 3,
+      "geometry": 0,
+      "mae": 235.9734457517482
+    },
+    {
+      "kind": "gradient",
+      "leaf": 12,
+      "geometry": 0,
+      "mae": 238.84755292403582
+    },
+    {
+      "kind": "gradient",
+      "leaf": 1,
+      "geometry": 0,
+      "mae": 239.11492583801777
+    },
+    {
+      "kind": "gradient",
+      "leaf": 6,
+      "geometry": 0,
+      "mae": 240.76742061566367
+    },
+    {
+      "kind": "gradient",
+      "leaf": 3,
+      "geometry": 0,
+      "mae": 242.32720016048165
+    },
+    {
+      "kind": "forest",
+      "leaf": 6,
+      "geometry": 0,
+      "mae": 257.47536511657023
+    },
+    {
+      "kind": "extra",
+      "leaf": 12,
+      "geometry": 0,
+      "mae": 268.38257713953277
+    },
+    {
+      "kind": "forest",
+      "leaf": 12,
+      "geometry": 0,
+      "mae": 284.37968737636
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"origin": 100, "seed": 98765, "shift": 6, "units": 4, "wind": 270}
+{"origin": 1536, "seed": 73921, "shift": 49, "units": 4, "wind": 270}
+{"origin": 2048, "seed": 12345, "shift": 18, "units": 2, "wind": 90}
+{"origin": 4095, "seed": 54321, "shift": 18, "units": 1, "wind": 180}
+{"origin": 4095, "seed": 98765, "shift": 49, "units": 1, "wind": 0}

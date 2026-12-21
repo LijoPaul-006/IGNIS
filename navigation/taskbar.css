@@ -1,0 +1,18 @@
+body>nav.segmented>a{display:none}
+body>nav.segmented{justify-content:space-between}
+nav.segmented b,nav.segmented i{margin:0}
+.taskbar{width:min(650px,60vw);min-width:0}
+.taskbar .rubber-segment{width:100%;box-shadow:inset 0 0 0 1px #ffffff17}
+.taskbar .rubber-segment__item{padding:0;min-width:0;font-weight:600;transition:opacity .16s,transform .16s}
+.taskbar button.rubber-segment__item:is(:hover,:active){background:transparent;color:var(--rs-ink);border:0}
+.taskbar .rubber-segment__copy{color:var(--rs-ink-active)}
+@media(max-width:950px){.taskbar{width:min(650px,calc(100% - 150px))}}
+@media(max-width:750px){
+ body>nav.segmented{display:grid;grid-template-columns:100%;grid-template-rows:42px 44px;height:92px;padding:0 2%;gap:0}
+ body>nav.segmented b{font-size:16px}
+ body>nav.segmented b svg{width:27px}
+ .taskbar{width:100%}
+ .taskbar .rubber-segment__item{font-size:clamp(10px,2.85vw,13px);letter-spacing:-.035em}
+ .lab #intel,.lab #mission{height:calc(100dvh - 92px)!important}
+}
+@media(max-width:360px){.taskbar .rubber-segment__item{font-size:9px}}
