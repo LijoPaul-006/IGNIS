@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGNIS · Official grid</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091813;color:#edf4eb;font:15px/1.42 system-ui}main,nav{max-width:1280px;margin:auto;padding:0 24px}nav,header,.row,.tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav{padding-block:16px;border-bottom:1px solid #2b423a}strong,b,a{color:#ffb276}a{text-decoration:none}a:hover{text-decoration:underline}nav strong{letter-spacing:4px;margin-right:auto}header,.row{justify-content:space-between}h1,h2,p{margin:0}h1{font:38px Georgia}header{margin:21px 0}small,label,footer{color:#a8c6bb;font-size:13px}button,select{border:1px solid #466258;background:#183129;color:white;border-radius:7px;padding:10px;font:inherit;cursor:pointer}select{margin-left:6px}button{background:#ffb276;color:#121b14;font-weight:700;min-width:78px}.grid{display:grid;grid-template-columns:1fr 1fr .83fr;gap:12px}article,aside,section{background:#10251e;border:1px solid #263f36;border-radius:12px;padding:16px;min-width:0}canvas{display:block;width:100%;aspect-ratio:1;margin:12px 0}h2{font-size:17px}output,td,span{font-variant-numeric:tabular-nums}output{color:#96e6bd}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin:12px 0}td,th{padding:8px 3px;border-bottom:1px solid #30493e}th{font-weight:500;color:#abc1b6}td:first-child,th:first-child{text-align:left}aside p,section p{font-size:14px;color:#bdd1c6;margin-top:12px}input{flex:1;min-width:80px;accent-color:#ffad68}section{margin:14px 0}.key{margin:12px 0;font-size:13px;color:#abc1b6}footer{margin:20px 0 30px}.scroll{overflow:auto}summary{cursor:pointer;color:#ffb276}details{margin-top:15px}#error{color:#ffb276}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}aside{grid-column:1/-1}}@media(max-width:640px){.grid{display:block}article{margin-bottom:10px}main,nav{padding-inline:12px}h1{font-size:30px}.tools,nav{gap:8px}nav strong{width:100%}.row{gap:7px}}
+</style>
+<body><nav><strong>IGNIS</strong><a href="./adaption.html">Adaption lab</a><a href="./">Doddabetta sandbox</a><a href="/forecast#intelligence">Model Lab</a><a href="/forecast#blackout">Blackout</a></nav>
+<main><header><div><small>PS 01 &nbsp; / &nbsp; OFFICIAL DATA &nbsp; • &nbsp; SIMULATION REPLAY</small><h1>Fireline dispatch</h1></div>
+<div class="tools"><label id="seedbox" hidden>Seed <input id="seed" type="number" min="1" max="99999" value="101" style="width:84px"></label><button id="run" hidden>Run</button><label>Weather starts<select id="hour"><option value="0">00:00</option><option value="1">08:00</option><option value="2">16:00</option></select></label><label>Units<select id="count"><option>4</option><option>5</option><option selected>6</option></select></label><button id="play" disabled>Play</button></div></header>
+<p id="error" role="status">Loading replay…</p>
+<div class="grid"><article><div class="row"><h2>Nearest available</h2><output id="a0"></output></div><canvas width="640" height="640" aria-label="Nearest dispatch fire map"></canvas><div id="s0"></div></article>
+<article><div class="row"><h2>Forecast-guided</h2><output id="a1"></output></div><canvas width="640" height="640" aria-label="Guided dispatch fire map"></canvas><div id="s1"></div></article>
+<aside><h2>Guided crew status</h2><table><thead><tr><th>Unit</th><th>m/min</th><th>Stock</th><th>Cooldown</th></tr></thead><tbody id="stock"></tbody></table>
+<small>Crews can also hold position once they reach the 5 km travel limit.</small>
+<p id="diff"></p><p id="model"></p></aside></div>
+<div class="row key"><span><b>■ Active fire</b> &nbsp; <span style="color:#ffe66d">■ Next-step risk</span> &nbsp; ■ Burn scar &nbsp; <span style="color:#77ecff">● Crew</span></span>64 × 64 cells · 100 m · <span>Seed <span id="current">101</span></span></div>
+<div class="row"><button id="reset">Reset</button><input aria-label="Replay minute" type="range" min="0" max="48" value="18" id="time"><output id="minute"></output></div>
+<section><div class="row"><h2>Six-unit benchmark · 60 paired cases</h2><a href="./core.csv" download>Download all trials ↓</a></div>
+<div class="scroll"><table><thead><tr><th>Strategy</th><th>Affected area</th><th>Crew travel</th><th>Actions</th><th>Time to extinction*</th><th>Extinguished</th></tr></thead><tbody id="bench"></tbody></table></div>
+<p>*Mean time capped at 480 minutes. Fires still active at that point count as 480 minutes. The benchmark uses 20 seeds and three weather windows. Replay controls change only the maps above.</p>
+<details><summary>How the comparison works</summary><p>Each pair shares the same ignition, terrain, station weather and random draws. Nearest minimises travel to distinct active cells. Guided dispatch ranks cells by predicted spread, remaining burn time and arrival time. Both the guided and uniform-risk policies stage idle crews early and limit each crew to 5 km. Uniform risk replaces the learned threat score with a constant.</p><p>The bundled replay uses seed 101. Changing the unit count or weather window restores that seed. Yellow cells show next-step risk before suppression. Travel assumes straight paths. Extinction means no active cells remain, including natural burnout.</p></details></section>
+<footer>OTY081 · Synthetic benchmark for research only. Unsuitable for emergency dispatch.</footer></main>
+<script>
+const el=id=>document.getElementById(id),maps=[...document.querySelectorAll('canvas')]
+let data,timer,custom
+function clearCustom(){custom=null;el('current').textContent='101';el('seed').value=101}
+el('run').onclick=async()=>{
+ stop()
+ if(!el('seed').value||!el('seed').reportValidity())return
+ const seed=Number(el('seed').value),hour=+el('hour').value,count=+el('count').value
+ const controls=['hour','count','play','run','seed']
+ controls.forEach(id=>el(id).disabled=true)
+ try{
+  const r=await fetch('./core-run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seed,hour:hour*8,count})})
+  if(!r.ok)throw Error()
+  custom=await r.json();el('current').textContent=seed;el('error').textContent='';render()
+ }catch{el('error').textContent='Simulation failed. The previous replay is still displayed.'}
+ finally{controls.forEach(id=>el(id).disabled=false)}
+}
+function render(){
+ if(!data)return
+ const t=+el('time').value,runs=custom||data.cases[+el('hour').value].runs
+ el('minute').textContent=t*10+' min'
+ let areas=[]
+ maps.forEach((canvas,k)=>{
+  const frames=runs[(k?'guided':'nearest')+el('count').value],f=frames[Math.min(t,frames.length-1)],ctx=canvas.getContext('2d')
+  ctx.fillStyle='#0b1b17';ctx.fillRect(0,0,640,640)
+  function cell(i,color){ctx.fillStyle=color;ctx.fillRect(i%64*10,Math.floor(i/64)*10,9,9)}
+  for(let i=0;i<4096;i++)cell(i,'#17372c')
+  for(let j=0;j<=f.step;j++)for(const i of frames[j].fire)cell(i,'#697871')
+  for(const [i,v] of f.risk)cell(i,'rgba(255,230,109,'+(.22+.78*v/100)+')')
+  for(const i of f.fire)cell(i,'#ff733a')
+  ctx.font='bold 13px Arial';ctx.textAlign='center'
+  f.crews.forEach(([x,y],u)=>{x=Math.max(11,Math.min(629,x/10+5));y=Math.max(11,Math.min(629,y/10+5));ctx.fillStyle='#77ecff';ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill();ctx.fillStyle='#041912';ctx.fillText(u+1,x,y+5)})
+  el('a'+k).textContent=f.area+' ha'
+  el('s'+k).textContent=(f.fire.length?f.fire.length+' active':'Out at '+f.step*10+' min')+' · '+(f.travel/1000).toFixed(2)+' km · '+f.actions+' actions'
+  if(k)el('stock').innerHTML=f.crews.map((v,i)=>'<tr><td>U'+(i+1)+'</td><td>'+data.units[i].speed_m_per_min+'</td><td>'+v[2]+'/'+data.units[i].capacity_cells+'</td><td>'+(v[3]>t-f.step?(v[3]-t+f.step)*10+' min':'—')+'</td></tr>').join('')
+  areas.push(f.area)
+ })
+ const d=areas[0]-areas[1]
+ el('diff').textContent=d?'Guided dispatch shows '+Math.abs(d)+' ha '+(d>0?'less':'more')+' at this point.':'Both strategies have the same affected area.'
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+el('play').onclick=()=>{if(timer)return stop();if(+el('time').value===48)el('time').value=0;el('play').textContent='Pause';timer=setInterval(()=>{el('time').value++;render();if(+el('time').value===48)stop()},350)}
+el('reset').onclick=()=>{stop();el('time').value=0;render()}
+for(const id of ['hour','count','time'])el(id).oninput=()=>{stop();if(id!=='time')clearCustom();render()}
+fetch('./core.json').then(r=>r.json()).then(d=>{
+ data=d;if(document.body.dataset.live){el('seedbox').hidden=false;el('run').hidden=false}el('error').textContent='';el('play').disabled=false
+ el('model').textContent='Ignition model · '+d.model.test.toLocaleString()+' held-out transitions. Brier score '+d.model.brier.toFixed(3)+' vs '+d.model.constant.toFixed(3)+' for constant risk. Lower is better.'
+ for(const [p,name] of [['nearest','Nearest'],['distance','Uniform risk'],['guided','Forecast-guided']]){
+ const a=d.trials.filter(r=>r.policy===p),avg=k=>a.reduce((s,r)=>s+r[k],0)/a.length
+ el('bench').innerHTML+='<tr><td>'+name+'</td><td>'+avg('area').toFixed(1)+' ha</td><td>'+(avg('travel')/1000).toFixed(2)+' km</td><td>'+avg('actions').toFixed(1)+'</td><td>'+avg('minutes').toFixed(1)+' min</td><td>'+a.filter(r=>r.extinct).length+' / '+a.length+'</td></tr>'
+ }
+ render()
+}).catch(()=>{el('error').textContent='Replay unavailable. Reload from the IGNIS server.'})
+</script></html>

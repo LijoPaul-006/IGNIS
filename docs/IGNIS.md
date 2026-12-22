@@ -1,5 +1,15 @@
 # IGNIS · Wildfire Forecasting and Crew Dispatch Simulation
 
+**OTY081 · Ooty Hacks 2026**  /  [Official grid](https://lijopaul-006.github.io/IGNIS/core.html)  /  [Presentation](https://lijopaul-006.github.io/IGNIS/OTY081-IGNIS.pdf)  /  [Video walkthrough](https://lijopaul-006.github.io/IGNIS/OTY081-IGNIS.mp4)
+
+## Official six-unit benchmark
+
+The official-grid replay uses the supplied terrain, weather, resources and historical transitions. Across 60 matched synthetic cases, forecast-guided crews averaged 746.40 ha affected versus 1,361.77 ha for nearest dispatch. Travel averaged 26.47 versus 31.65 km. Fires went out within eight hours in 30 versus 7 cases. Eight cases had more area affected under guidance. Early staging and a travel cap also changed, so a third policy holds those rules fixed and removes the predicted threat score.
+
+[Methods, matched control and offline instructions](https://github.com/LijoPaul-006/IGNIS/blob/main/docs/core.md) · [All 180 runs](https://github.com/LijoPaul-006/IGNIS/blob/main/reports/core.csv)
+
+## Doddabetta sandbox and separate experiments
+
 **Ooty Hacks 2026**  /  [Open the interactive presentation](https://lijopaul-006.github.io/IGNIS/) and select **Present**  /  [Source code](https://github.com/LijoPaul-006/IGNIS)
 
 ## What happens when the wind reverses?

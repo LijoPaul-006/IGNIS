@@ -1,0 +1,78 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>IGNIS · Adaption AI dispatch lab</title>
+<style>
+*{box-sizing:border-box}body{background:#091813;color:#f6f4e8;font:15px/1.5 system-ui;max-width:1180px;margin:auto;padding:24px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-bottom:16px;border-bottom:1px solid #345043;letter-spacing:2px;font-size:13px}strong,summary{color:#ffae70}h1{font:40px Georgia;margin:20px 0 0}h2{font:26px Georgia;margin:0}p,small{color:#bfd2c7;margin:8px 0}select,button{border:1px solid #436055;border-radius:7px;padding:10px;background:#19342a;color:inherit;font:inherit;max-width:100%;cursor:pointer}button{background:#ffae70;color:#13261f;font-weight:650}article,section{background:#10251e;border:1px solid #274237;border-radius:12px;padding:18px;min-width:0}section{margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}canvas{display:block;width:100%;margin:10px 0}b,output{color:#91e7c1}table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 4px;border-bottom:1px solid #324b40}td:first-child,th:first-child{text-align:left}input{accent-color:#ffae70;flex:1;min-width:60px}label{display:block;margin:12px 0}label select{display:block;width:100%}summary{cursor:pointer}details{margin:16px 0;overflow-wrap:anywhere}.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px}#effect{font:34px Georgia}#clock{min-width:65px}@media(max-width:820px){.grid,.split{display:block}article{margin-bottom:12px}body{padding:12px}h1{font-size:31px}table{font-size:13px}}
+</style>
+<header><strong>IGNIS &nbsp; / &nbsp; OTY081</strong><a hidden id="homeLink" style="color:#ffba82" href="./">← Operations</a><span>ADAPTION AI · OFFLINE LAB</span></header>
+<h1>Which dispatch strategy should we use?</h1>
+<p>Two trained models choose between risk-weighted and coordinated dispatch before the simulation runs. Both see the ignition geometry, wind schedule and crew count.</p>
+<section><div class=row><h2>Held-out simulation results</h2><select id=filter aria-label="Wind schedule"><option value=0>All wind schedules</option><option value=6>Reversal at 1 hour</option><option value=18>Reversal at 3 hours</option><option value=49>Steady wind</option></select></div>
+<div class=split><div><b id=effect></b><p id=explain></p><small id=interval></small></div><table><thead><tr><th>Policy</th><th>Mean ha</th><th>Travel km</th></tr></thead><tbody id=rows></tbody></table></div></section>
+<div class=grid><article><h2>Test a decision</h2><label>Scenario source<select id=pool><option value=all>All held-out cases</option><option value=win>Combined model wins</option><option value=loss>Combined model loses</option><option value=tie>Equal area</option><option value=initial>Adaption · initial training</option><option value=targeted>Adaption · targeted training</option></select></label><label>Scenario<select id=case></select></label><p id=source></p><p id=choice></p><button id=run>Run both strategies</button><p id=verdict aria-live=polite></p></article>
+<article><b>Risk-weighted</b><canvas width=512 height=512 aria-label="Risk-weighted fire map"></canvas><output></output></article>
+<article><b>Coordinated</b><canvas width=512 height=512 aria-label="Coordinated fire map"></canvas><output></output></article></div>
+<section><div class=row><button id=play disabled>Play</button><input disabled aria-label="Timeline" type=range id=time min=0 max=48 value=0><b id=clock>0 min</b></div><small>Orange · active fire &nbsp; / &nbsp; Grey · affected &nbsp; / &nbsp; Cyan · crews &nbsp; / &nbsp; 100 m cells</small></section>
+<details open><summary>What Adaption AI contributed</summary><p>Adaption AI generated 70 initial and 63 targeted scenarios. IGNIS simulated both policies to label each case. The combined training set contains these 133 scenarios and 123 local ones. The control replaces all 133 with local draws matched on crew count, wind direction and reversal time. Each model uses 240 Extra Trees to predict risk-weighted area minus coordinated area. A positive prediction selects coordinated dispatch.</p>
+<p>The 600 test cases use distinct held-out seeds. Under 11 forest initialisations the combined model averaged 8.53 to 12.39 fewer affected hectares. These refits reuse the same scenarios. The interval above resamples test cases for one fit, excluding training-set variation. Training examples are for inspection only.</p>
+<p>Research simulation only. The synthetic one-to-four-crew sandbox is separate from the six-unit official grid, Blackout and the earlier area-regression experiment. Travel and area can favour different policies.</p><button id=csv>Export 600 paired trials</button></details>
+<details><summary>Source batch fingerprints · SHA-256</summary><p id=hashes></p></details>
+<script>
+__ENGINE__
+const forest=__FOREST__,data=__DATA__,csv=__CSV__,el=id=>document.getElementById(id)
+function predict(s){
+ const x=s.origin%64,y=s.origin>>6,t=s.shift,a=[63-x,63-y,x,y][s.wind/90],v=s.wind%180?x:y,c=Math.min(v,63-v)
+ const f=[s.units,t,a,c,Math.min(a,63-a),Math.min(...[650,693,3402,3445].slice(0,s.units).map(i=>Math.abs(x-i%64)+Math.abs(y-(i>>6))))]
+ for(const [speed,width] of [[.65,12],[.9,16],[1.1,21]]){
+ const r=Math.min(t,48)*speed,z=(48-Math.min(t,48))*speed,b=width+Math.min(c,width)
+ f.push((Math.min(a,r+4)+Math.min(63-a,4+Math.max(0,z-r)))*b,Math.min(r,a),Math.max(0,r-a),Math.min(63-a+Math.min(r,a),z),b)}
+ return forest.map(trees=>trees.reduce((sum,tree)=>{let i=0;while(tree[i].length>1){const [k,cut,right]=tree[i];i=Math.fround(f[k])<=cut?i+1:right}return sum+tree[i][0]},0)/trees.length)
+}
+const cases=csv.trim().split('\n').slice(1).map(line=>{let [seed,origin,wind,units,shift,a,b,m,n,l,h]=line.split(',').map(Number);let d=(l>0?b:a)-(h>0?b:a);return {seed,origin,wind,units,shift,result:d>0?'win':d<0?'loss':'tie'}})
+let list,s,frames,timer,choices
+function stats(){
+ const a=data.summary[el('filter').value]
+ el('effect').textContent=Math.abs(a.delta).toFixed(2)+' ha '+(a.delta>=0?'less':'more')
+ el('explain').textContent='Average affected area with Adaption + local training compared with local-only training across '+a.n+' cases. '+a.wins+' wins, '+a.losses+' losses, '+(a.n-a.wins-a.losses)+' ties.'
+ el('interval').textContent='Paired 95% interval for area reduction: '+a.ci.map(x=>x.toFixed(2)).join(' to ')+' ha.'+(a.ci[0]<=0?' No clear advantage in this subset.':'')
+ el('rows').innerHTML=a.means.map(([ha,m],i)=>'<tr><td>'+['Always risk-weighted','Always coordinated','Local only','Adaption + local'][i]+'</td><td>'+ha.toFixed(2)+'</td><td>'+(m/1000).toFixed(2)+'</td></tr>').join('')
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+function select(){
+ stop();frames=null;s=list[+el('case').value];choices=predict(s).map(x=>x>0?1:0)
+ el('source').textContent=(s.batch?'Training · source row '+s.row:'Held out')+' · Cell '+s.origin+' · '+s.units+' crews · '+['E','S','W','N'][s.wind/90]+' wind · '+(s.shift===49?'steady':'turn at '+s.shift*10+' min')
+ el('choice').innerText=choices.map((v,i)=>(i?'Combined':'Local')+' → '+(v?'Coordinated':'Risk-weighted')).join('\n')
+ el('time').value=0;el('verdict').textContent='';el('play').disabled=el('time').disabled=true;draw()
+}
+function populate(){
+ const k=el('pool').value;list=k==='initial'||k==='targeted'?data.trace.filter(s=>s.batch===k):cases.filter(s=>k==='all'||s.result===k)
+ el('case').replaceChildren(...list.map((s,i)=>new Option((i+1)+' / '+list.length+' · Seed '+s.seed,i)));select()
+}
+function draw(){
+ const t=+el('time').value;el('clock').textContent=t*10+' min'
+ document.querySelectorAll('canvas').forEach((c,i)=>{
+ const g=c.getContext('2d'),paint=(k,col)=>{g.fillStyle=col;g.fillRect(k%64*8,(k>>6)*8,7,7)}
+ g.fillStyle='#0a1914';g.fillRect(0,0,512,512)
+ for(let j=0;j<4096;j++)paint(j,'#1e4335')
+ paint(s.origin,'#ff9550')
+ let txt='Ignition point'
+ if(frames){const a=frames[i],f=a[Math.min(t,a.length-1)]
+ for(const r of a.slice(0,t+1))for(const k of r.active)paint(k,'#717974')
+ for(const k of f.active)paint(k,'#ff853f')
+ for(const [k] of f.agents){g.fillStyle='#70eeff';g.beginPath();g.arc(k%64*8+4,(k>>6)*8+4,6,0,7);g.fill()}
+ txt=f.area+' ha · '+(f.travel/10).toFixed(1)+' km · '+f.used+' actions'}
+ c.nextElementSibling.textContent=txt})
+}
+el('run').onclick=async()=>{
+ stop();const old=s,r=await (await ignisSimulation({body:JSON.stringify({...s,pair:1,speed:20,weather:0})})).json()
+ if(old!==s)return
+ frames=[r.nearest,r.risk];el('time').value=48;el('play').disabled=el('time').disabled=false
+ const d=frames[choices[0]].at(-1).area-frames[choices[1]].at(-1).area
+ el('verdict').textContent=d?'Combined choice: '+Math.abs(d)+' ha '+(d>0?'less':'more')+' affected.':'Both choices give the same area.';draw()
+}
+el('play').onclick=()=>{if(timer)return stop();if(+el('time').value===48)el('time').value=0;draw();timer=setInterval(()=>{el('time').value++;draw();if(+el('time').value===48)stop()},160)}
+el('time').oninput=()=>{stop();draw()};el('pool').onchange=populate;el('case').onchange=select;el('filter').onchange=stats
+el('hashes').innerText=Object.entries(data.hashes).map(x=>x.join(' · ')).join('\n')
+el('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='IGNIS-paired.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+stats();populate()
+
+if(typeof location !== 'undefined' && /^https?:$/.test(location.protocol)) document.getElementById('homeLink').hidden=false;
+</script></html>

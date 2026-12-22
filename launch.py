@@ -11,7 +11,7 @@ def launch():
             server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
         except OSError:
             try:
-                for route,file in [('', 'index.html'),('forecast','forecast.html'),('app.js','app.js'),('style.css','style.css')]:
+                for route,file in [('', 'index.html'),('core.json','core.json'),('forecast','forecast.html'),('app.js','app.js'),('style.css','style.css')]:
                     with urlopen(url+route,timeout=1) as response:
                         expected=(ROOT/file).read_bytes()
                         if response.read(len(expected)+1)!=expected:break

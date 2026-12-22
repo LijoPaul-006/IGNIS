@@ -1,0 +1,3 @@
+*.pdf binary
+*.mp4 binary
+adaption/*.csv whitespace=cr-at-eol
