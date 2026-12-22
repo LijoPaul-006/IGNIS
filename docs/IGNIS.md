@@ -1,6 +1,6 @@
 # IGNIS · Wildfire Forecasting and Crew Dispatch Simulation
 
-**OTY081 · Ooty Hacks 2026**  /  [Official grid](https://lijopaul-006.github.io/IGNIS/core.html)  /  [Presentation](https://lijopaul-006.github.io/IGNIS/OTY081-IGNIS.pdf)  /  [Video walkthrough](https://lijopaul-006.github.io/IGNIS/OTY081-IGNIS.mp4)
+**OTY081 · Ooty Hacks 2026**  /  [Official grid](https://lijopaul-006.github.io/IGNIS/core.html)  /  [Presentation](https://lijopaul-006.github.io/IGNIS/OTY081-IGNIS.pdf)  /  [Watch the demo (2:16)](https://ignis-oty081-demo.vercel.app/)  /  [Direct MP4](https://lijopaul-006.github.io/IGNIS/OTY081-IGNIS.mp4)
 
 ## Official six-unit benchmark
 
