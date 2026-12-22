@@ -1,6 +1,6 @@
 if(location.hostname==='127.0.0.1'&&['8766','8767','8768'].includes(location.port))location.replace('http://127.0.0.1:8769/'+location.search)
 const $=id=>document.getElementById(id),keys=['nearest','risk'],colors=['#ff975b','#a9dbb7']
-const preset=new URLSearchParams(location.search),forecast=preset.get('forecast')
+const preset=new URLSearchParams(location.search),forecast=/^(?:[0-9]|1[01])$/.test(preset.get('forecast'))?preset.get('forecast'):null
 const fields=['seed','wind','units','shift','speed','weather']
 if(forecast!==null||preset.has('origin'))$('region').value='0'
 $('region').disabled=forecast!==null
@@ -78,8 +78,8 @@ function draw(){
  })
  $('time').style.setProperty('--progress',100*t/48+'%')
  $('site').textContent=data.cover?'Doddabetta':data.prior?'Forecast experiment':'Synthetic terrain'
- $('count').textContent=config.units+' crews  ·  '+(config.shift>48?'No reversal':'Wind reversal at '+config.shift/6+' h')
- $('gradient').textContent=$('layer').selectedIndex===0?(relief?(panMode?'Drag to pan · Toggle Pan to ignite':'Drag to orbit · Click to ignite'):'Click to ignite'):$('gradient').textContent
+ $('count').textContent=config.units+(config.units===1?' crew':' crews')+'  ·  '+(!config.speed||config.shift>48?'No reversal':'Wind reversal at '+config.shift/6+' h')
+ $('gradient').textContent=$('layer').selectedIndex===0?(relief?(panMode?'Drag to pan · Turn off Pan to ignite':'Drag to orbit · Click to ignite'):'Click to ignite'):$('gradient').textContent
  $('clock').textContent=Math.floor(t/6)+'h '+String(t%6*10).padStart(2,'0')+'m'
  maps.forEach((map,k)=>{
   const frames=data[keys[k]],f=at(frames),ctx=map.getContext('2d')
@@ -146,7 +146,17 @@ async function run(){
   $('time').value=preset.has('origin')?48:18
   if(data.prior)$('guide').innerHTML='<p style="color:#cfadff">Purple blocks show a US daily forecast from tile '+data.tile+' on synthetic terrain. Each 1 km block shares one score. Only crew priorities change. <a href="/IGNIS/">Reset</a></p>'
   draw()
- }catch(e){if(id===request)$('status').textContent='Run failed. Check scenario and server.';console.error(e)}finally{if(id===request)$('maps').removeAttribute('aria-busy')}
+ }catch(e){
+  if(id!==request)return
+  if(config){
+   origin=config.origin
+   for(const k of [...fields,'region','pair'])if(k in config)$(k).value=config[k]
+   draw()
+   notice('Could not run that scenario. Previous results restored.')
+  }else if(preset.has('origin')||preset.has('forecast')){
+   location.replace(location.pathname)
+  }else $('status').textContent='Simulation unavailable. Reload to try again.'
+ }finally{if(id===request)$('maps').removeAttribute('aria-busy')}
 }
 // Shared orthographic camera. Elevation uses metres, XY units are 100 m cells.
 let relief=true,angle=-.52,tilt=.66,zoom=1,drag=null,mesh,queued=false
@@ -552,13 +562,14 @@ function apply(s){
  origin=v.origin;$('region').value=forecast===null&&v.region===1?1:0
  for(const k of fields)$(k).value=v[k]
 }
-if(preset.has('origin'))try{apply(Object.fromEntries([...preset].map(([k,v])=>[k,+v])))}catch{alert('Invalid link. Using default scenario.')}
+if(preset.has('forecast')&&forecast===null)notice('Unknown forecast. Showing the standard simulation.')
+if(preset.has('origin'))try{apply(Object.fromEntries([...preset].map(([k,v])=>[k,+v])))}catch{notice('Invalid scenario link. Default settings applied.')}
 $('scenario').onchange=async e=>{
  try{
   const file=e.target.files[0];if(!file||file.size>65536)throw Error()
   const s=JSON.parse(await file.text())
   apply(s.enhanced_completion?JSON.parse(s.enhanced_completion):s);run()
- }catch{alert('Invalid scenario. See docs/example.json for the format.')}
+ }catch{notice('Choose a valid scenario file up to 64 KB.') }finally{e.target.value=''}
 }
 run()
 
@@ -566,7 +577,7 @@ run()
 const chapters=[
  ['Dispatch replay','How does crew strategy change the fire footprint?',null],
  ['Model Lab','How do generated scenarios enter training?', '/IGNIS/forecast.html#intelligence'],
- ['Adaption AI','Does combining local and Adaption scenarios reduce error?','/IGNIS/forecast.html#adaption'],
+ ['Adaption AI','How does the training mix affect prediction error?','/IGNIS/forecast.html#adaption'],
  ['Model evaluation','How do the three models compare on the same test cells?','/IGNIS/forecast.html'],
  ['Historical forecast','Where did the forecast match the next day’s observations?','/IGNIS/forecast.html#historical'],
  ['The Blackout','Where is the fire likely to spread when sensors disagree?', '/IGNIS/forecast.html#blackout'],

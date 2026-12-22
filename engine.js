@@ -112,7 +112,10 @@ function simulate(s,cover,samples){
 if(typeof module!=='undefined')module.exports=simulate
 else {
  const cache={}
- function load(file){return cache[file]??=fetch(file).then(r=>r.json())}
+ function load(file){return cache[file]??=fetch(file).then(r=>{
+  if(!r.ok)throw Error('Data unavailable')
+  return r.json()
+ }).catch(error=>{delete cache[file];throw error})}
  root.ignisSimulation=async({body})=>{
   const s=JSON.parse(body)
   const data=simulate(s,s.region?await load('./nilgiris.json'):null,s.forecast!==undefined?(await load('./results.json')).samples:null)
