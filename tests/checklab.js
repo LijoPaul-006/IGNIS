@@ -15,5 +15,5 @@ nodes.batch.files=[{size:600,text:async()=>[row,row,'{}'].join('\n')}]
 nodes.source.value='fixture'
 await nodes.import.onclick()
 console.log(nodes.progress.textContent)
-assert(nodes.progress.textContent.includes('1 completed · 1 rejected · 1 duplicates'))
+assert(nodes.progress.textContent.includes('1 completed · 1 rejected · 1 duplicate'))
 })()

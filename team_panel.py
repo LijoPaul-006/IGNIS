@@ -25,7 +25,7 @@ def report_panel():
 {summary(rows)}
 <p>Area counts every cell reached by fire. Extinction includes natural burnout. Travel totals include all crews. The coordinated policy limits travel and may leave distant units idle.</p>
 <details><summary>View all cases and replay dispatch · hectares</summary><table><tr><th>Case · source</th><th>Nearest</th><th>Risk</th><th>Team</th><th>Risk vs team</th></tr>{detail}</table></details>
-<p>Adaption dataset {html.escape(d['dataset'])} · Outcomes simulated by IGNIS.</p></article>
+<p>Adaption AI generated the scenarios. IGNIS simulated the outcomes.</p></article>
 <article><span class="win">NILGIRIS · NEW SEEDS</span><h2>30 additional paired trials</h2>
 {summary(list(local.values()))}
 <p>Seeds 11–20 across three weather patterns with the original local ignition and wind. The coordinated policy trades fewer journeys for fewer extinguished fires in this set. <a href="/">Compare policies →</a></p></article>"""
@@ -39,7 +39,7 @@ def augmentation_panel():
         lo,hi=r[k]['ci']
         return f'{lo:+.1f} to {hi:+.1f} ha'
     return f"""<article id="adaption"><span class="win">ADAPTION AI · AUGMENTATION EXPERIMENT</span>
-<h2>Does synthetic training data improve area estimates?</h2>
+<h2>Synthetic training results</h2>
 <p>Three identical Extra Trees regressors predicted eight-hour affected area under risk-weighted dispatch on the same {r['test']} unseen synthetic terrain seeds. Lower errors are better.</p>
 <table><tr><th>Training set</th><th>Cases</th><th>MAE (ha)</th><th>RMSE (ha)</th></tr>{body}</table>
 <p>Adaption reduced mean absolute error by {r['base']['gain']:.1f} ha versus the baseline. The 95% interval includes zero. Adding random cases produced the lowest error in this run.</p>
@@ -70,13 +70,13 @@ def targeted_panel():
         lo,hi=v['ci']
         return f"{v['gain']:+.1f} ha (95% interval {lo:+.1f} to {hi:+.1f})"
     return f"""<article><span class="win">ADAPTION AI · TARGETED TRAINING</span>
-<h2>Does targeting steady wind reduce prediction error?</h2>
+<h2>Steady wind results</h2>
 <p>Across 480 validation simulations, all four crew counts had their largest errors when wind never reversed. Adaption supplied {r['n']} eligible new scenarios. Each expanded model adds the same number of cases to the original 130.</p>
 <table><tr><th>Training</th><th>Steady wind · {b['n']}</th><th>All cases · {a['n']}</th></tr>{rows}</table>
 <p>Adaption error reduction versus matched local steady-wind training, with paired 95% intervals. Steady wind {result(b,"steady")}. Overall {result(a,"steady")}. Both intervals include zero.</p><p>Mean absolute error in hectares for simulated eight-hour affected area. Lower is better. The steady-wind cases are a subset of the full test.</p>
 <details><summary>Uncertainty and generation details</summary>
 <p>Adaption error reduction versus original training with steady wind {result(b)}. Across all cases {result(a)}. Positive values favor augmentation. Intervals use 5,000 paired resamples of test cases with fixed models.</p>
-<p>Adaption dataset {html.escape(r['dataset'])} · {len(r['audit'])} source rows · {r['extracted']} distinct valid scenarios before filtering for steady wind and unused seeds. IGNIS supplied outcome labels using risk-weighted dispatch. All test seeds were excluded from training and validation. These are simulated outcomes only.</p></details></article>"""
+<p>{len(r['audit'])} source rows · {r['extracted']} distinct valid scenarios before filtering for steady wind and unused seeds. IGNIS supplied outcome labels using risk-weighted dispatch. All test seeds were excluded from training and validation. These are simulated outcomes only.</p></details></article>"""
 
 def control_panel():
     p=Path('reports/local_controls.json')
@@ -100,7 +100,7 @@ def blend_panel():
         rows=''.join(f"""<tr class="method-{k}"><td>{name}</td><td>{b[k]['mae']:.2f}</td><td>{a[k]['mae']:.2f}</td></tr>""" for k,name in names.items())
         return f"""<table><tr><th>Added training data</th><th>Steady wind · {b['Local']['n']}</th><th>All · {a['Local']['n']}</th></tr>{rows}</table>"""
     return f"""<article class="trial"><small>FIELD NOTES / 02 &nbsp; · &nbsp; AUGMENTATION</small>
-<h2>What happens when we train on both?</h2>
+<h2>Training data comparison</h2>
 <p>On 600 new simulations, combining both sets reduced error compared with adding 63 cases from either source. Adding 126 local cases gave the lowest overall error.</p>
 {table('fresh','fresh_steady')}
 <p>Mean absolute error in hectares after eight simulated hours. Lower is better. Every model starts with the same 130 cases, including 70 earlier Adaption scenarios.</p>
@@ -115,9 +115,9 @@ def tuning_panel():
     ref=a['Local126_original']
     tuned=a['Local126_tuned']
     lo,hi=tuned['ci']
-    return f"""<article class="trial" id="adaption"><small>FIELD NOTES / 01 · MODEL TUNING</small>
-<h2>Can the combined model beat 126 local additions?</h2>
-<p>It reduced average error by {100*ref['gain']/ref['mae']:.1f}% against the original local model. After tuning both, the local model led by {abs(tuned['gain']):.2f} ha. The difference was inconclusive.</p>
+    return f"""<article class="trial" id="adaption"><small>MODEL TUNING</small>
+<h2>Combined and local training results</h2>
+<p>The tuned combined model reduced mean absolute error by {100*ref['gain']/ref['mae']:.1f}% against the original local model. After tuning both, the local model led by {abs(tuned['gain']):.2f} ha. The difference was inconclusive.</p>
 <table><tr><th>Training</th><th>Steady wind · {b['n']}</th><th>All · {a['n']}</th></tr>{rows}</table>
 <p>Mean absolute error in hectares for eight-hour simulated area. Lower is better. Both models start with 130 cases including 70 previous Adaption examples. Combined adds 63 targeted Adaption and 63 local cases. The comparator adds 126 local cases.</p>
 <details><summary>How we selected and tested the models</summary><p>We tested 24 configurations per training set on 500 validation simulations. Both selected 240 extremely randomized trees with at least three cases per leaf. New inputs estimate crew proximity and room for spread before and after wind reversal.</p>

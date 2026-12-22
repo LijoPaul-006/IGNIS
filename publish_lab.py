@@ -6,7 +6,7 @@ a=d['audit'];t=d['test']
 def table(headers,rows):
     return '<article><table><tr>'+''.join(f'<th>{h}</th>' for h in headers)+'</tr>'+''.join('<tr>'+''.join(f'<td>{x}</td>' for x in row)+'</tr>' for row in rows)+'</table></article>'
 report=table(['Split','Tiles','Repeated','Masked cells¹','Cells used'],[[k,*[f'{v[x]:,}' for x in ('tiles','repeated','excluded','rows')]] for k,v in a.items()])
-report+=f"""<p>¹ Exact matches across five channels (including target) were removed from training before filtering. Masked cells have unknown labels or nonfinite environmental data. Up to 48 valid cells sampled per training tile. Validation and test retain original rows. Test matches by first split: {dup['test']}.</p>
+report+=f"""<p>¹ Exact matches across five channels (including target) were removed from training before filtering. Masked cells have unknown labels or nonfinite environmental data. Up to 48 valid cells sampled per training tile. Validation and test retain original rows. Repeated tiles within the test set: {dup['test'].get('test',0)}.</p>
 <h2>Validation · gradient boosting</h2><p>65 trees per run · 11 spatial and environmental features · Threshold tuned for F1 on validation. AP is average precision at 0.001 score resolution.</p>"""
 report+=table(['Configuration','Cutoff','Precision','Recall','F1','AP'],[[('✓ ' if k==d['selected'] else '')+k,f"{v['cut']/1000:.3f}",*[f'{v[x]:.4f}' for x in ('precision','recall','f1','ap')]] for k,v in d['scores'].items()])
 front=read('reports/frontier.json')

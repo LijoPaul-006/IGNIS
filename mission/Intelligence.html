@@ -43,10 +43,10 @@ nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}nav a{display:flex;
 <section id="testing"><small>04 &nbsp; / &nbsp; MODEL TESTING &amp; PERFORMANCE EVALUATION</small>
 <div class="row"><h2>Area prediction error</h2><select id="split" aria-label="Test subset"><option value="overall">All winds</option><option value="steady">Steady wind</option></select></div>
 <p id="size"></p><div id="bars"></div><hr><div class="row"><strong id="gain"></strong><span>lower combined error after tuning</span></div>
-<p id="compare"></p><p>Both arms share the same base. Both include 70 earlier Adaption cases. Local126 replaces only the 63 targeted Adaption cases with local cases.</p></section></main>
+<p id="compare"></p><p>Both models share 130 training cases, including 70 earlier Adaption scenarios. The local model replaces 63 targeted Adaption scenarios with local ones.</p></section></main>
 <div class="pair"><section id="data"><small>01 &nbsp; / &nbsp; DATASET OPTIMIZATION &amp; AUGMENTATION</small><h2>From tiles to training cells</h2>
 <p>Next Day Wildfire Spread · Duplicate training tiles removed before masking. Frontier samples more cells near the fire edge.</p><div id="audit" class="scroll"></div><p id="mix"></p></section>
-<section id="training"><small>03 &nbsp; / &nbsp; MODEL TRAINING &amp; FINE-TUNING</small><h2>How we chose the model</h2><p id="config"></p><div class="row"><select id="arm" aria-label="Training arm"><option>Combined</option><option>Local126</option></select><span>Ranked by validation MAE (ha)</span></div><div id="ranking" class="scroll"></div><details><summary>Remaining configurations</summary><div id="rest" class="scroll"></div></details></section></div>
+<section id="training"><small>03 &nbsp; / &nbsp; MODEL TRAINING &amp; FINE-TUNING</small><h2>How we chose the model</h2><p id="config"></p><div class="row"><select id="arm" aria-label="Training set"><option>Combined</option><option value="Local126">126 local</option></select><span>Ranked by validation MAE (ha)</span></div><div id="ranking" class="scroll"></div><details><summary>Remaining configurations</summary><div id="rest" class="scroll"></div></details></section></div>
 <div class="pair"><section id="custom"><small>05 &nbsp; / &nbsp; CUSTOM MODEL DEVELOPMENT</small><h2>What drives predicted area?</h2><p>Our combined Extra Trees model estimates affected hectares from ignition geometry, wind timing and crews. Bars show grouped impurity importance across trees, not causal effects.</p><div id="features"></div><details><summary>Remaining feature groups</summary><div id="all"></div></details></section>
 <section><small>05 &nbsp; / &nbsp; CELL-LEVEL PREDICTIONS</small><h2>Frontier &amp; Blackout</h2><p id="front"></p><hr><p>Blackout fuses delayed observations with terrain and wind. Five exclusive states give four probabilities. CAL01 steps 18–42 trained the model. Steps 54 and 66 informed tuning.</p><div id="black" class="scroll"></div><p>Lower Brier is better. Reference uses training prevalence. Blind outcomes are unknown.</p></section></div>
 <footer>Offline results · Adaption AI generated scenarios for area regression. Training, tuning and simulation ran locally. Frontier and Blackout are separate models.</footer>
@@ -62,12 +62,12 @@ if(location.protocol==='file:')$('links').hidden=true
 function table(id,head,rows){$(id).innerHTML='<table><tr><th>'+head.join('</th><th>')+'</th></tr>'+rows.map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')+'</table>'}
 function bar(label,value,r,color){return '<div class="row"><span>'+label+'</span><b>'+value+'</b></div><div class="bar"><i style="width:'+r*100+'%;background:'+color+'"></i></div>'}
 const n=d.samples.length
-$('counts').innerHTML=[[d.extracted,'Extracted'],[n,'Accepted'],[d.train,'Combined train']].map(([v,k])=>'<div><strong>'+v+'</strong><br>'+k+'</div>').join('')
+$('counts').innerHTML=[[d.extracted,'Extracted'],[n,'Accepted'],[d.train,'Training cases']].map(([v,k])=>'<div><strong>'+v+'</strong><br>'+k+'</div>').join('')
 $('batch').textContent=d.batch
 $('case').innerHTML=d.samples.map(([s],i)=>'<option value="'+i+'">Seed '+s.seed+'</option>').join('')
 function inspect(){
  const j=+$('case').value,[s,y]=d.samples[j]
- $('sample').textContent='Cell C'+String(s.origin).padStart(4,'0')+' · '+s.units+' units · '+s.wind+'° steady · '+num(y)+' ha simulated'
+ $('sample').textContent='Cell C'+String(s.origin).padStart(4,'0')+' · '+s.units+(s.units===1?' unit · ':' units · ')+s.wind+'° steady · '+num(y)+' ha simulated'
  $('trace').onclick=e=>{const k=e.target.closest('rect')?.dataset.index;if(k!=null){$('case').value=k;inspect()}}
  $('trace').innerHTML=d.samples.map(([a,v],i)=>'<rect data-index="'+i+'" x="'+i*6.35+'" y="'+(92-v/4096*90)+'" width="4.5" height="'+v/4096*90+'" fill="'+(i===j?'#ffbd73':'#77c8aa')+'"><title>Seed '+a.seed+' · '+v+' ha</title></rect>').join('')
 }
@@ -75,14 +75,14 @@ $('case').onchange=inspect;inspect()
 function compare(){
  const r=d.results[$('split').value],a=r.Combined_tuned,b=r.Local126_tuned
  $('size').textContent=num(r.n)+' held-out simulations · Mean absolute error in hectares · Lower is better'
- $('bars').innerHTML=['Combined_original','Combined_tuned','Local126_original','Local126_tuned'].map(k=>bar(k.replace('_',' · '),r[k].mae.toFixed(2)+' ha',r[k].mae/250,k.includes('original')?'#72877a':k.startsWith('Combined')?'#ffc07b':'#85d6b8')).join('')
+ $('bars').innerHTML=['Combined_original','Combined_tuned','Local126_original','Local126_tuned'].map(k=>bar(k.replace('Local126','126 local').replace('_',' · '),r[k].mae.toFixed(2)+' ha',r[k].mae/250,k.includes('original')?'#72877a':k.startsWith('Combined')?'#ffc07b':'#85d6b8')).join('')
  $('gain').textContent=pct(1-a.mae/r.Combined_original.mae)
- $('compare').textContent='Tuned Local126 leads by '+(a.mae-b.mae).toFixed(2)+' ha. The 95% bootstrap interval for local minus combined spans '+b.ci.map(x=>x.toFixed(2)).join(' to ')+' ha and includes zero. No clear winner.'
+ $('compare').textContent='The tuned local model leads by '+(a.mae-b.mae).toFixed(2)+' ha. The 95% bootstrap interval for local minus combined spans '+b.ci.map(x=>x.toFixed(2)).join(' to ')+' ha and includes zero. No clear winner.'
 }
 $('split').onchange=compare;compare()
 table('audit',['Split','Tiles','Repeats','Masked cells'],Object.entries(d.audit).map(([k,a])=>[k,num(a.tiles),num(a.repeated),num(a.excluded)]))
 $('mix').textContent='Separate area training set · '+(d.train-n-d.local)+' base + '+d.local+' targeted local + '+n+' targeted Adaption AI cases.'
-$('config').textContent=d.configs.Combined.length+' configurations per arm · '+d.valid+' validation cases. We varied tree family, minimum leaf size and spread geometry. Test seeds stayed separate.'
+$('config').textContent=d.configs.Combined.length+' configurations per training set · '+d.valid+' validation cases. We varied tree family, minimum leaf size and spread geometry. Test seeds stayed separate.'
 function rank(){
  const rows=d.configs[$('arm').value].map(v=>[{extra:'Extra Trees',forest:'Random Forest',gradient:'Gradient Boosting'}[v.kind],v.leaf,v.geometry?'On':'Off',v.mae.toFixed(2)])
  const head=['Model','Leaf','Geometry','MAE'];table('ranking',head,rows.slice(0,3));table('rest',head,rows.slice(3))
